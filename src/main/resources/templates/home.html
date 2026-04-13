@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f7f9;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #1e3a8a;
+            font-size: 28px;
+            margin: 0;
+        }
+        p {
+            color: #64748b;
+            font-size: 17px;
+            margin: 8px 0 20px;
+        }
+        .btn-input {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #3b82f6;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s;
+        }
+        .btn-input:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
+        }
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 900px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th {
+            background: #3b82f6;
+            color: white;
+            padding: 14px 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        tr:hover {
+            background: #f8fafc;
+        }
+        .empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+            font-style: italic;
+        }
+        .logout {
+            margin-top: 25px;
+            color: #ef4444;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .logout:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <h1 th:text="'MY Website ' + ${nim}"></h1>
+    <p>Selamat datang di aplikasi</p>
+    <a th:href="@{/form}" class="btn-input">
+        ➕ Input Data Mahasiswa
+    </a>
+</div>
+
+<div class="card">
+    <h2>Data Mahasiswa</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>NIM</th>
+            <th>Jenis Kelamin</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="mhs, stat : ${mahasiswaList}">
+            <td th:text="${stat.count}"></td>
+            <td th:text="${mhs.nama}"></td>
+            <td th:text="${mhs.nim}"></td>
+            <td th:text="${mhs.jenisKelamin}"></td>
+        </tr>
+        <!-- Pesan kalau belum ada data -->
+        <tr th:if="${mahasiswaList.isEmpty()}">
+            <td colspan="4" class="empty">Belum ada data mahasiswa. Silakan input terlebih dahulu.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<a th:href="@{/logout}" class="logout">Logout</a>
+</body>
+</html>
