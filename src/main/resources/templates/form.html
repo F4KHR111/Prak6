@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Input Mahasiswa</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f7f9;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h2 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .form-container {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #374151;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        input[type="text"]:focus {
+            border-color: #3b82f6;
+            outline: none;
+        }
+        .radio-group {
+            margin-top: 10px;
+            display: flex;
+            gap: 20px;
+        }
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        button {
+            width: 100%;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 14px;
+            margin-top: 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+        .back-link {
+            margin-top: 25px;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<h2>Form Input Mahasiswa</h2>
+
+<div class="form-container">
+    <form th:action="@{/input}" method="post" th:object="${user}">
+        <label>Nama</label>
+        <input type="text" th:field="*{nama}" required>
+
+        <label>NIM</label>
+        <input type="text" th:field="*{nim}" required>
+
+        <label>Info Kelamin</label>
+        <div class="radio-group">
+            <label class="radio-label">
+                <input type="radio" th:field="*{jenisKelamin}" value="Laki-laki" required>
+                Laki-laki
+            </label>
+            <label class="radio-label">
+                <input type="radio" th:field="*{jenisKelamin}" value="Perempuan">
+                Perempuan
+            </label>
+        </div>
+
+        <button type="submit">Simpan</button>
+    </form>
+</div>
+
+<a th:href="@{/home}" class="back-link">← Kembali ke Home</a>
+</body>
+</html>
